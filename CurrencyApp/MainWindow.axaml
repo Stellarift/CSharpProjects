@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CurrencyApp.MainWindow"
+        Title="Курс Валют" Width="800" Height="650">
+    <Grid Margin="10" RowDefinitions="Auto,Auto,Auto,*,Auto">
+        
+        <!-- Серверная панель -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,5">
+            <TextBlock Text="Порт:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtServerPort" Text="8899" Width="60"/>
+            <Button x:Name="BtnStartServer" Content="Запустить Сервер" Click="BtnStartServer_Click"/>
+            <Button x:Name="BtnStopServer" Content="Остановить" Click="BtnStopServer_Click" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- Настройки сервера -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock Text="Лимит запросов:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtMaxRequests" Text="5" Width="40"/>
+            <TextBlock Text="Лимит клиентов:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtMaxClients" Text="3" Width="40"/>
+            <TextBlock Text="Бан (мин):" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtBanMinutes" Text="1" Width="40"/>
+            
+            <TextBlock Text="Новый логин:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBox x:Name="TxtNewLogin" Width="80"/>
+            <TextBlock Text="Пароль:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtNewPassword" Width="80"/>
+            <Button x:Name="BtnAddUser" Content="Добавить" Click="BtnAddUser_Click"/>
+        </StackPanel>
+
+        <!-- Клиентская панель -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock Text="IP:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtClientIp" Text="127.0.0.1" Width="100"/>
+            <TextBlock Text="Логин:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtLogin" Text="admin" Width="70"/>
+            <TextBlock Text="Пароль:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtPassword" Text="123" Width="70" PasswordChar="*"/>
+            <Button x:Name="BtnConnect" Content="Подключиться" Click="BtnConnect_Click"/>
+        </StackPanel>
+
+        <!-- Панель запроса валют -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10" VerticalAlignment="Top">
+            <TextBlock Text="Валюта 1:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbFrom" SelectedIndex="0">
+                <ComboBoxItem Content="USD"/>
+                <ComboBoxItem Content="EUR"/>
+                <ComboBoxItem Content="RUB"/>
+            </ComboBox>
+            <TextBlock Text="Валюта 2:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbTo" SelectedIndex="1">
+                <ComboBoxItem Content="USD"/>
+                <ComboBoxItem Content="EUR"/>
+                <ComboBoxItem Content="RUB"/>
+            </ComboBox>
+            <Button x:Name="BtnGetRate" Content="Узнать курс" Click="BtnGetRate_Click" IsEnabled="False"/>
+            <TextBlock x:Name="TxtCurrentRate" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        </StackPanel>
+        
+        <!-- Лог -->
+        <TextBox Grid.Row="4" x:Name="TxtLog" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" Margin="0,0,0,0"/>
+    </Grid>
+</Window>
