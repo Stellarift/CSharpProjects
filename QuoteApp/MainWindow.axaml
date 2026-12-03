@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QuoteApp.MainWindow"
+        Title="Генератор цитат" Width="700" Height="550">
+    <Grid Margin="10" RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Серверная панель -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,5">
+            <TextBlock Text="Порт:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtServerPort" Text="8899" Width="60"/>
+            <Button x:Name="BtnStartServer" Content="Запустить Сервер" Click="BtnStartServer_Click"/>
+            <Button x:Name="BtnStopServer" Content="Остановить Сервер" Click="BtnStopServer_Click" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- Клиентская панель -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock Text="IP:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtClientIp" Text="127.0.0.1" Width="100"/>
+            <TextBlock Text="Логин:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtLogin" Text="admin" Width="70"/>
+            <TextBlock Text="Пароль:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtPassword" Text="123" Width="70" PasswordChar="*"/>
+            <Button x:Name="BtnGetQuote" Content="Получить цитату" Click="BtnGetQuote_Click"/>
+        </StackPanel>
+        
+        <!-- Лог -->
+        <TextBox Grid.Row="2" x:Name="TxtLog" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        
+        <!-- Панель вывода цитаты для клиента -->
+        <Border Grid.Row="3" BorderBrush="Gray" BorderThickness="1" Padding="10" Background="#F0F0F0">
+            <TextBlock x:Name="TxtCurrentQuote" Text="Здесь появится цитата..." FontSize="16" FontStyle="Italic" TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>
