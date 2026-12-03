@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UdpLab.MainWindow"
+        Title="UDP Лабораторная: Unicast, Broadcast, Multicast" Width="800" Height="600">
+    <Grid Margin="10" RowDefinitions="Auto,Auto,Auto,*,Auto">
+        
+        <!-- Панель с настройками -->
+        <StackPanel Grid.Row="0" Spacing="5" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="IP:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtIp" Text="127.0.0.1" Width="120"/>
+                <TextBlock Text="Порт:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtPort" Text="8888" Width="60"/>
+                <TextBlock Text="Сообщение:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtMessage" Text="Привет!" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Multicast Группа:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtMulticastGroup" Text="239.0.0.222" Width="120"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Панель кнопок -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <Button Content="1. Unicast: Отправить" Click="BtnSendUnicast_Click" Background="#4CAF50" Foreground="White"/>
+            <Button Content="1. Unicast: Слушать" Click="BtnListenUnicast_Click" Background="#2196F3" Foreground="White"/>
+            
+            <Button Content="2. Broadcast: Отправить" Click="BtnSendBroadcast_Click" Background="#4CAF50" Foreground="White"/>
+            <Button Content="2. Broadcast: Слушать" Click="BtnListenBroadcast_Click" Background="#2196F3" Foreground="White"/>
+            
+            <Button Content="3. Multicast: Отправить" Click="BtnSendMulticast_Click" Background="#4CAF50" Foreground="White"/>
+            <Button Content="3. Multicast: Слушать" Click="BtnListenMulticast_Click" Background="#2196F3" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Информационная панель -->
+        <TextBlock Grid.Row="2" Text="Логи работы:" FontWeight="Bold" Margin="0,5,0,5"/>
+
+        <!-- Лог -->
+        <TextBox Grid.Row="3" x:Name="TxtLog" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap" Margin="0,0,0,10"/>
+    </Grid>
+</Window>
