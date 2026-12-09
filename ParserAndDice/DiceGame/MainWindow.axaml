@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DiceGame.MainWindow"
+        Title="Игра в кости" Width="600" Height="500">
+    <Grid Margin="20" RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Spacing="10" Margin="0,0,0,20">
+            <TextBlock Text="Режим игры:" FontWeight="Bold"/>
+            <ComboBox x:Name="CmbMode" SelectedIndex="0">
+                <ComboBoxItem Content="Человек — Человек"/>
+                <ComboBoxItem Content="Человек — Компьютер"/>
+            </ComboBox>
+            <Button x:Name="BtnRoll" Content="Бросить кости!" Click="BtnRoll_Click" 
+                    FontSize="18" Padding="20,10" Background="#4CAF50" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Область визуализации (пока просто текст) -->
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="2" CornerRadius="10" 
+                Background="#F0F0F0" Height="150" Margin="0,0,0,20">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+                <TextBlock x:Name="TxtDice1" Text="?" FontSize="60" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TxtDice2" Text="?" FontSize="60" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Лог результатов -->
+        <TextBox Grid.Row="2" x:Name="TxtLog" AcceptsReturn="True" IsReadOnly="True" 
+                 TextWrapping="Wrap" FontSize="16"/>
+    </Grid>
+</Window>

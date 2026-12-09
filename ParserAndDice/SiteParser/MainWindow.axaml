@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SiteParser.MainWindow"
+        Title="Парсер сайта" Width="800" Height="600">
+    <Grid Margin="10" RowDefinitions="Auto,Auto,*,Auto">
+        
+        <!-- Настройки -->
+        <StackPanel Grid.Row="0" Spacing="5" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="URL:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtUrl" Text="https://example.com" Width="300"/>
+                <TextBlock Text="Текст поиска:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtSearch" Text="domain" Width="150"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Таймаут (сек):" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtTimeout" Text="30" Width="50"/>
+                <TextBlock Text="Потоков:" VerticalAlignment="Center"/>
+                <TextBox x:Name="TxtThreads" Text="3" Width="50"/>
+                <Button x:Name="BtnStart" Content="Начать поиск" Click="BtnStart_Click"/>
+                <Button x:Name="BtnPause" Content="Пауза" Click="BtnPause_Click" IsEnabled="False"/>
+                <Button x:Name="BtnStop" Content="Стоп" Click="BtnStop_Click" IsEnabled="False"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Лог -->
+        <TextBox Grid.Row="2" x:Name="TxtLog" AcceptsReturn="True" IsReadOnly="True" TextWrapping="Wrap"/>
+        
+        <!-- Результаты -->
+        <TextBlock Grid.Row="3" x:Name="TxtStatus" Text="Готов к работе" FontWeight="Bold" Margin="0,5,0,0"/>
+    </Grid>
+</Window>
